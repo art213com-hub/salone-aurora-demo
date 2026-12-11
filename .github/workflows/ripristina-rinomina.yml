@@ -14,7 +14,7 @@ jobs:
         run: |
           git config user.name "art213com-hub"
           git config user.email "art213com-hub@users.noreply.github.com"
-          git checkout HEAD~1 -- demo-salone-aurora.html
+          git checkout $(git rev-list --all -- demo-salone-aurora.html | tail -n 1) -- demo-salone-aurora.html
           git rm -q index.html
           git mv demo-salone-aurora.html index.html
           ls -l index.html
